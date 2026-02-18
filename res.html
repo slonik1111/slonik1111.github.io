@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лев Портнов | Резюме</title>
+    <!-- Подключаем шрифт Inter для современного вида -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок (версия 6 бесплатная) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.1), 0 5px 10px -4px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #e9eef2;
+        }
+
+        /* Шапка с градиентом */
+        .header-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #2d3b4f 100%);
+            padding: 2.5rem 2.5rem 1.8rem 2.5rem;
+            color: white;
+        }
+
+        .name-title h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+            color: white;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #b0c4de;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem 2.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+            color: #e0e7ff;
+        }
+
+        .contact-item i {
+            width: 1.2rem;
+            color: #7aa3c2;
+            font-size: 1rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-item a:hover {
+            border-bottom: 1px solid white;
+        }
+
+        .social-links {
+            margin-top: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a i {
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Основной контент */
+        .content {
+            padding: 2.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        /* Разделы */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #4b6a8b;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #e6edf4;
+            padding-bottom: 0.4rem;
+        }
+
+        /* Мотивация / О себе */
+        .motivation {
+            background-color: #f1f6fc;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #2d3b4f;
+            font-size: 1rem;
+        }
+
+        .motivation p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Достижения и списки */
+        .achievement-list, .skill-list, .course-list {
+            list-style: none;
+        }
+
+        .achievement-list li, .skill-list li {
+            margin-bottom: 0.7rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.98rem;
+        }
+
+        .achievement-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Навыки с тегами */
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            background-color: #e9f0f8;
+            color: #1e2a3a;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #cbd9e8;
+        }
+
+        /* Проекты */
+        .project-card {
+            background-color: #f9fcff;
+            border: 1px solid #dee9f2;
+            border-radius: 1.5rem;
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+
+        .project-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-title i {
+            color: #2d3b4f;
+            font-size: 1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.8rem 0 0.5rem;
+        }
+
+        .tech-badge {
+            background-color: white;
+            color: #1e293b;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #c9d9ea;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: #2d3f53;
+            margin-top: 0.6rem;
+        }
+
+        /* Образование */
+        .edu-item {
+            background-color: #f1f6fc;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .edu-item h3 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .edu-item .meta {
+            color: #4b6589;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Лабораторные работы (пункты) */
+        .lab-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .lab-item {
+            background-color: #eef3f9;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            border: 1px solid #d5e0ec;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .header-gradient {
+                padding: 1.8rem 1.5rem;
+            }
+            .name-title h1 {
+                font-size: 2.2rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .content {
+                padding: 1.8rem;
+            }
+            .contact-grid {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с данными и контактами -->
+        <div class="header-gradient">
+            <div class="name-title">
+                <h1>Лев Портнов</h1>
+                <div class="subhead">21.04.2004 • Москва</div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-item"><i class="fas fa-phone-alt"></i> +7 (912) 011-37-52</div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:mslonik1111@gmail.com">mslonik1111@gmail.com</a></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Москва, Россия</div>
+            </div>
+
+            <div class="social-links">
+                <a href="#"><i class="fab fa-telegram"></i> Telegram</a>
+                <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#"><i class="fas fa-code"></i> LeetCode</a>
+                <a href="#"><i class="fas fa-chart-line"></i> AtCoder</a>
+                <a href="#"><i class="fab fa-codepen"></i> Codeforces</a>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="content">
+            <!-- Мотивация (о себе) -->
+            <div class="motivation">
+                <p>Я студент 3 курса НИЯУ МИФИ по направлению «Программная инженерия». Хочу применить полученные навыки и получить реальный опыт разработки, в дальнейшем продолжить сотрудничество в формате полноценного трудоустройства.</p>
+            </div>
+
+            <!-- Сетка 2 колонки для основной информации -->
+            <div class="grid-2">
+                <!-- Левая колонка: Достижения, Навыки, Образование -->
+                <div>
+                    <!-- Достижения -->
+                    <div class="section">
+                        <div class="section-title"><i class="fas fa-trophy" style="margin-right: 0.5rem; color: #a67c4e;"></i> Достижения</div>
+                        <ul class="achievement-list">
+                            <li>Участие в ¼ ICPC дважды</li>
+                            <li>Победитель кубка НИЯУ МИФИ по спортивному программированию</li>
+                            <li>Рейтинг 1900 на Codeforces</li>
+                            <li>Участник заключительного этапа ВСОШ по математике в составе сборной Удмуртии</li>
+                            <li>Призер перечневых олимпиад по математике и программированию</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ключевые навыки (таг-облако) -->
+                    <div class="section">
+                        <div class="section-title"><i class="fas fa-code" style="margin-right: 0.5rem;"></i> Ключевые навыки</div>
+                        <div class="skills-tags">
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Go</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C (базовый)</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">Redis</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Linux/WSL</span>
+                            <span class="skill-tag">Git/GitHub/GitLab</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Kafka</span>
+                            <span class="skill-tag">Микросервисы</span>
+                            <span class="skill-tag">Конкурентность (Go/C++)</span>
+                        </div>
+                    </div>
+
+                    <!-- Образование -->
+                    <div class="section">
+                        <div class="section-title"><i class="fas fa-graduation-cap" style="margin-right: 0.5rem;"></i> Образование</div>
+                        <div class="edu-item">
+                            <h3>НИЯУ МИФИ</h3>
+                            <div class="meta">Программная инженерия, 3 курс</div>
+                            <div style="font-size: 0.95rem; color: #1e2f40;">Курсы: алгоритмы, базы данных, C++, Python, архитектура ОС, распределённые системы, облачные технологии, компьютерное зрение</div>
+                        </div>
+                    </div>
+
+                    <!-- Лабораторные / доп темы (из последней части) -->
+                    <div class="section">
+                        <div class="section-title"><i class="fas fa-flask" style="margin-right: 0.5rem;"></i> Лабораторные & Спецкурсы</div>
+                        <div class="lab-list">
+                            <span class="lab-item">Облачные технологии (docker, Kubernetes, terraform)</span>
+                            <span class="lab-item">Гибридные суперкомпьютеры (Cuda, MPI, OpenMP)</span>
+                            <span class="lab-item">Компьютерная графика (OpenCV)</span>
+                            <span class="lab-item">Нейронные сети (PyTorch, TensorFlow)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Проекты -->
+                <div>
+                    <div class="section">
+                        <div class="section-title"><i class="fas fa-rocket" style="margin-right: 0.5rem;"></i> Проекты</div>
+                        
+                        <!-- Проект 1: Сервис отслеживания цен -->
+                        <div class="project-card">
+                            <div class="project-title">
+                                <i class="fas fa-tag"></i> Сервис отслеживания цен
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-badge">Go</span>
+                                <span class="tech-badge">REST API</span>
+                                <span class="tech-badge">PostgreSQL</span>
+                                <span class="tech-badge">Redis</span>
+                                <span class="tech-badge">Kafka</span>
+                                <span class="tech-badge">Docker</span>
+                                <span class="tech-badge">Swagger</span>
+                                <span class="tech-badge">микросервисы</span>
+                            </div>
+                            <div class="project-desc">
+                                Микросервисная архитектура (API, парсер, уведомления) с обменом событиями через Kafka. Пользователь добавляет товары для мониторинга, получает уведомления при снижении цены. Хранение истории цен, кэширование, фоновые задачи. Проект, близкий к production-системам.
+                            </div>
+                        </div>
+
+                        <!-- Проект 2: URL Shortener -->
+                        <div class="project-card">
+                            <div class="project-title">
+                                <i class="fas fa-link"></i> Сервис сокращения URL
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-badge">Go</span>
+                                <span class="tech-badge">PostgreSQL</span>
+                                <span class="tech-badge">Redis</span>
+                                <span class="tech-badge">Docker</span>
+                                <span class="tech-badge">Docker Compose</span>
+                            </div>
+                            <div class="project-desc">
+                                Backend-сервис для сокращения ссылок. PostgreSQL — основное хранилище, Redis — кэширование, Docker Compose для развертывания.
+                            </div>
+                        </div>
+
+                        <!-- Проект 3: Torrent client -->
+                        <div class="project-card">
+                            <div class="project-title">
+                                <i class="fas fa-download"></i> Torrent клиент
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-badge">C++17</span>
+                                <span class="tech-badge">TCP сокеты</span>
+                                <span class="tech-badge">std::threads</span>
+                                <span class="tech-badge">OpenSSL (SHA1)</span>
+                            </div>
+                            <div class="project-desc">
+                                Реализация torrent-клиента с использованием сокетов для сетевого взаимодействия и многопоточности.
+                            </div>
+                        </div>
+
+                        <!-- Дополнительно: лабораторные (уже выведены) можно не дублировать, но добавим кратко в проекты? Лучше оставить отдельным блоком слева, но для симметрии можно упомянуть -->
+                        <div style="background-color: #f4f9ff; border-radius: 1rem; padding: 1rem; margin-top: 1rem;">
+                            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; font-size: 0.9rem; color: #1f3a5f;">
+                                <span><i class="fas fa-cloud" style="margin-right: 0.3rem;"></i> Облачные технологии (k8s, terraform)</span>
+                                <span><i class="fas fa-microchip"></i> Cuda/MPI</span>
+                                <span><i class="fas fa-eye"></i> OpenCV</span>
+                                <span><i class="fas fa-brain"></i> PyTorch/TF</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительная строка с курсовыми/датами (необязательно) -->
+            <div style="border-top: 1px solid #e0eaf2; margin-top: 2rem; padding-top: 1rem; text-align: center; font-size: 0.9rem; color: #6f8faa;">
+                <span>🏆 Рейтинг 1900 на Codeforces • Участник ICPC • Победитель кубка МИФИ</span>
+            </div>
+        </div>
+    </div>
+    <!-- Можно добавить ссылки на профили (заглушки) — замените # на реальные ссылки -->
+</body>
+</html>
